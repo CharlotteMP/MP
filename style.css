@@ -1,0 +1,404 @@
+body {
+  margin: 0;
+  overflow: hidden; /* Prevent scrollbars */
+  background-color: #f0f0f0; /* Light gray background */
+}
+
+#viewer-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#button-container {
+  /* FIX: Position the buttons at the bottom right */
+  position: absolute;
+  bottom: 20px;       
+  right: 20px;        
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  border-radius: 8px;
+  z-index: 10;        /* Ensure buttons are above the 3D canvas */
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+ion-icon {
+  color: black;
+}
+
+#component-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+#popup-content {
+  background: rgba(255,255,255,0.95);
+  border-radius: 18px;
+  max-width: 900px;
+  width: 92%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 32px 36px 36px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.35);
+  position: relative;
+  transform: scale(0.96);
+  animation: popIn 0.2s ease-out forwards;
+  font-family: Inter, Helvetica, sans-serif;
+}
+
+#popup-header {
+  margin-bottom: 16px;
+}
+
+#popup-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+#popup-accent-bar {
+  width: 80px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #3b82f6, #22c55e);
+  margin-top: 6px;
+}
+
+#popup-description h2 {
+  font-size: 1.1rem;
+  margin-top: 20px;
+  color: #111827;
+}
+
+#popup-description p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #374151;
+}
+
+#popup-extra video,
+#popup-extra img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Close button */
+#popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 18px;
+  border: none;
+  background: rgba(0,0,0,0.05);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+#popup-close:hover {
+  background: rgba(0,0,0,0.15);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Advantages and Disadvantages */
+.coating-info {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.coating-info .advantages,
+.coating-info .disadvantages {
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f3f5f7;
+    border: 1px solid #dce2e8;
+}
+
+.coating-info h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #263746;
+    font-size: 18px;
+}
+
+.coating-info ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.coating-info li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+    color: #475569;
+    font-size: 14px;
+}
+
+.coating-info strong {
+    color: #263746;
+}
+
+/* Stack the sections on smaller screens */
+@media (max-width: 600px) {
+    .coating-info {
+        flex-direction: column;
+    }
+}
+
+/* Description beside the 3D MEA model */
+.mea-layer-description {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 50px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    font-size: 19px;
+    line-height: 1.8;
+    color: #334155;
+    z-index: 100;
+    display: none;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.mea-layer-description strong {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #172b3b;
+}
+
+.mea-description-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: transparent;
+    font-size: 36px;
+    cursor: pointer;
+    color: #333333;
+}
+
+@media (max-width: 600px) {
+    .mea-layer-description {
+        padding: 40px 20px;
+    }
+}
+
+.mea-3d-wrapper {
+    position: relative;
+}
+
+/* MEA Interactive Layers */
+.mea-demo {
+    padding: 15px;
+    color: #263746;
+}
+
+.mea-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: 20px auto;
+    max-width: 550px;
+}
+
+.mea-layer {
+    width: 90%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #64748b;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: transform 0.8s ease, box-shadow 0.3s ease;
+}
+
+.mea-layer:hover {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.mea-frame {
+    background: #64748b;
+    color: white;
+}
+
+.mea-gdl {
+    background: #333f4f;
+    color: white;
+}
+
+.mea-catalyst {
+    background: #aeb8c4;
+    color: #263746;
+}
+
+.mea-membrane {
+    background: #f4d35e;
+    color: #263746;
+    min-height: 55px;
+}
+
+/* Exploded view */
+.mea-stack.exploded {
+    gap: 3px;
+}
+
+.mea-stack.exploded .mea-layer:nth-child(1) {
+    transform: translateY(-25px);
+}
+
+.mea-stack.exploded .mea-layer:nth-child(2) {
+    transform: translateY(-17px);
+}
+
+.mea-stack.exploded .mea-layer:nth-child(3) {
+    transform: translateY(-9px);
+}
+
+.mea-stack.exploded .mea-layer:nth-child(4) {
+    transform: scale(1.04);
+}
+
+.mea-stack.exploded .mea-layer:nth-child(5) {
+    transform: translateY(9px);
+}
+
+.mea-stack.exploded .mea-layer:nth-child(6) {
+    transform: translateY(17px);
+}
+
+.mea-stack.exploded .mea-layer:nth-child(7) {
+    transform: translateY(25px);
+}
+
+/* Side labels */
+.mea-side-label {
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.cathode-side {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.anode-side {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+/* Controls */
+.mea-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.mea-controls button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #263746;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.mea-controls button:hover {
+    background: #475569;
+}
+
+/* Layer description */
+.mea-layer-info {
+    padding: 15px;
+    margin: 15px 0;
+    background: #f1f5f9;
+    border-left: 4px solid #64748b;
+    border-radius: 5px;
+    line-height: 1.6;
+}
+
+/* Fuel cell working information */
+.mea-gas-info {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.mea-gas-info h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.mea-gas-item {
+    padding: 10px;
+    margin: 8px 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .mea-layer {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .mea-controls button {
+        padding: 10px 18px;
+    }
+}
+
